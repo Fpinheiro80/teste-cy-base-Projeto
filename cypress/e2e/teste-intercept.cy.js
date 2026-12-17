@@ -93,7 +93,7 @@ describe('Simulações de testes com intercept ', () => {
 }
 
     
-    it.only('Deve exibir as reservas via intercept', () => {
+    it('Deve exibir as reservas via intercept', () => {
         cy.login('usuario@teste.com', 'user123')
         cy.get('h4').should('contain', 'Olá, Usuário Padrão!')
 

@@ -32,12 +32,6 @@ Cypress.Commands.add('login', (email, senha, sucesso = true) => {
 
 })
 
-Cypress.Commands.add('loginErro', (email, senha) => {
-    cy.visit('login.html')
-    cy.get('#email').type(email)
-    cy.get('#password').type(senha)
-    cy.get('#login-btn').click()
-})
 
 Cypress.Commands.add('loginApp', (email, senha) => {
     cy.request({
@@ -55,11 +49,4 @@ Cypress.Commands.add('loginApp', (email, senha) => {
         cy.visit('dashboard.html')
         cy.get('h4').should('contain', 'Olá')
     })
-})
-
-Cypress.Commands.add('loginToken', (token) => {
-    cy.visit('login.html')
-    window.localStorage.setItem('authToken', token)
-    cy.visit('dashboard.html')
-    cy.get('h4').should('contain', 'Olá')
 })
